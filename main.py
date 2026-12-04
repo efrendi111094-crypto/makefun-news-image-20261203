@@ -367,7 +367,7 @@ def card(sh, x, y, w, h, kicker, head, deck, tag, art):
     sh.border(x, y, w, h, PALE, 1)
     art(sh, x + 1, y + 1, w - 2, 28)
     put_text(sh, x + 8, y + 32, kicker, RED, 1)
-    put_lines(sh, x + 8, y + 42, reflow(head, 25)[:2], INK, 2, 15)
+    put_lines(sh, x + 8, y + 42, reflow(head, 25)[:2], INK, 2, 14)
     put_lines(sh, x + 8, y + 74, reflow(deck, 50)[:2], INK, 1, 9)
     put_text(sh, x + 8, y + h - 9, tag, GREY, 1)
 
@@ -579,11 +579,11 @@ def art_nobel(sh, x, y, w, h):
     sh.tri([(x + 140, y + 4), (x + 160, y + 14), (x + 180, y + 4)], RED)
     sh.halo(x + 160, y + 20, 7, GOLD, 3)
     sh.spot(x + 160, y + 20, 3, GOLD)
-    # laurel branches
-    for lx, sgn in ((60, 1), (260, -1)):
+    # laurel branches, kept clear of the year text on the left
+    for lx, sgn in ((240, 1), (300, -1)):
         for i in range(4):
-            sh.spot(x + lx + sgn * i * 8, y + 8 + i * 4, 3, GREEN)
-    put_text(sh, x + 240, y + 18, "2026", INK, 1)
+            sh.spot(x + lx + sgn * i * 6, y + 8 + i * 4, 3, GREEN)
+    put_text(sh, x + 24, y + 18, "2026", INK, 1)
 
 
 def art_chess(sh, x, y, w, h):
